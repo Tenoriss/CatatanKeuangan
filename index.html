@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keuangan Asrama</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+}
+
+.container {
+    background: white;
+    width: 500px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+}
+
+.balance {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input, select, button {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #4CAF50;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #45a049;
+}
+
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+th {
+    background: #4CAF50;
+    color: white;
+}
+
+.income {
+    color: green;
+}
+
+.expense {
+    color: red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Keuangan Asrama</h2>
+    <div class="balance">Saldo: Rp <span id="balance">0</span></div>
+
+    <form id="financeForm">
+        <input type="text" id="description" placeholder="Keterangan" required>
+        <input type="number" id="amount" placeholder="Jumlah (Rp)" required>
+        <select id="type">
+            <option value="income">Pemasukan</option>
+            <option value="expense">Pengeluaran</option>
+        </select>
+        <button type="submit">Tambah</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Keterangan</th>
+                <th>Jumlah</th>
+                <th>Tipe</th>
+            </tr>
+        </thead>
+        <tbody id="transactionList"></tbody>
+    </table>
+</div>
+
+<script>
+let balance = 0;
+
+const form = document.getElementById("financeForm");
+const balanceDisplay = document.getElementById("balance");
+const transactionList = document.getElementById("transactionList");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const description = document.getElementById("description").value;
+    const amount = parseInt(document.getElementById("amount").value);
+    const type = document.getElementById("type").value;
+
+    if (type === "income") {
+        balance += amount;
+    } else {
+        balance -= amount;
+    }
+
+    balanceDisplay.textContent = balance.toLocaleString("id-ID");
+
+    const row = document.createElement("tr");
+    row.innerHTML = `
+        <td>${description}</td>
+        <td class="${type}">Rp ${amount.toLocaleString("id-ID")}</td>
+        <td>${type === "income" ? "Pemasukan" : "Pengeluaran"}</td>
+    `;
+
+    transactionList.appendChild(row);
+
+    form.reset();
+});
+</script>
+
+</body>
+</html>
